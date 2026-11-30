@@ -89,7 +89,7 @@ def _call_anthropic(prompt: str, model: str = "claude-sonnet-4-6") -> str:
     return msg.content[0].text if msg.content else ""
 
 
-def _call_gemini(prompt: str, model: str = "gemini-3.1-pro-preview") -> str:
+def _call_gemini(prompt: str, model: str = "gemini-4-neon") -> str:
     try:
         from google import genai  # type: ignore
         from google.genai import types  # type: ignore
@@ -99,10 +99,6 @@ def _call_gemini(prompt: str, model: str = "gemini-3.1-pro-preview") -> str:
     resp = client.models.generate_content(
         model=model,
         contents=prompt,
-        config=types.GenerateContentConfig(
-            temperature=0.4,
-            max_output_tokens=800,
-        ),
     )
     return resp.text or ""
 
